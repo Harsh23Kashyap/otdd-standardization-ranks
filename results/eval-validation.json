@@ -1,0 +1,187 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval-raw/progress.jsonl": "147325081996a68f079adf3b658052b9e87b541b0c67a8817b5548941c3482d0",
+  "results/eval-raw/done.json": "6526ad0a4d24ef70b1e621e2d26ab5e3fa02e91efae996be3bb0506ad44fe307",
+  "results/eval-standardized/progress.jsonl": "07f379d86b9f0f418ebf70e107dff18a16fcd4d8aa79b3bd6f7d244fb6cbc5b9",
+  "results/eval-standardized/done.json": "3fbaa51d98c1dd933b3026ab6a30300ddd7fe2e7f4f6db75237e171b1687a88b",
+  "results/eval-summary.json": "65adb40076eb264728aeea39e2e84cfc9ac49f911588e37973057f86080b49d1"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "Figure 4 table has 10 pairs",
+   "ok": true,
+   "detail": "10 pairs"
+  },
+  {
+   "name": "raw: done.json args match PROTOCOL.md Methods",
+   "ok": true,
+   "detail": "{\"split\": \"test\", \"n\": 1000, \"seeds\": [100, 101, 102], \"lambda_y\": [1.0, 0.0], \"entreg\": 0.1, \"standardize\": false, \"out\": \"eval-raw\"}"
+  },
+  {
+   "name": "standardized: done.json args match PROTOCOL.md Methods",
+   "ok": true,
+   "detail": "{\"split\": \"test\", \"n\": 1000, \"seeds\": [100, 101, 102], \"lambda_y\": [1.0], \"entreg\": 0.1, \"standardize\": true, \"out\": \"eval-standardized\"}"
+  },
+  {
+   "name": "raw: split test, n 1000, entreg 0.1, standardize False on every row",
+   "ok": true,
+   "detail": "0 of 60 rows differ"
+  },
+  {
+   "name": "raw: row count",
+   "ok": true,
+   "detail": "60 rows, expected 60 (3 seeds x 2 lambda_y x 10 pairs)"
+  },
+  {
+   "name": "raw: membership and order (seed, lambda_y, pair) as the runner writes it",
+   "ok": true,
+   "detail": "matches"
+  },
+  {
+   "name": "raw: every OTDD finite and positive",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "standardized: split test, n 1000, entreg 0.1, standardize True on every row",
+   "ok": true,
+   "detail": "0 of 30 rows differ"
+  },
+  {
+   "name": "standardized: row count",
+   "ok": true,
+   "detail": "30 rows, expected 30 (3 seeds x 1 lambda_y x 10 pairs)"
+  },
+  {
+   "name": "standardized: membership and order (seed, lambda_y, pair) as the runner writes it",
+   "ok": true,
+   "detail": "matches"
+  },
+  {
+   "name": "standardized: every OTDD finite and positive",
+   "ok": true,
+   "detail": "0 bad"
+  },
+  {
+   "name": "summary has one row per arm, lambda_y and seed",
+   "ok": true,
+   "detail": "9 summary rows, 9 expected"
+  },
+  {
+   "name": "every summary rank, tau, min pair and rounded value matches the raw recomputation",
+   "ok": true,
+   "detail": "all 9 rows match"
+  },
+  {
+   "name": "primary endpoint (rank shift of FashionMNIST-USPS, standardized minus raw, lambda_y 1)",
+   "ok": true,
+   "detail": "recomputed shifts [1, 1, 1], mean 1.0, verdict tie; summary {'seeds': [100, 101, 102], 'shifts': [1, 1, 1], 'mean_shift': 1.0, 'verdict': 'tie'}"
+  },
+  {
+   "name": "environment/data.sha256 matches the seal",
+   "ok": true,
+   "detail": "9f5ae240549c559ffc009c91c70f40ac580bf4e3a69876eb3f2e7a01c5f0f5ff"
+  },
+  {
+   "name": "test-split data files match environment/data.sha256",
+   "ok": true,
+   "detail": "8 of 8 files match; mismatched or missing: []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two raw rows",
+   "rejected": true
+  },
+  {
+   "name": "reorder: swap two OTDD values between pairs",
+   "rejected": true
+  },
+  {
+   "name": "score change: raw FashionMNIST-USPS seed 100 times 1.2",
+   "rejected": true
+  },
+  {
+   "name": "score change: endpoint shifts edited to 3",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one standardized row",
+   "rejected": true
+  },
+  {
+   "name": "membership change: duplicate a row over another pair",
+   "rejected": true
+  },
+  {
+   "name": "membership change: seed 103 substituted",
+   "rejected": true
+  },
+  {
+   "name": "label flip: standardize flag false on one standardized row",
+   "rejected": true
+  },
+  {
+   "name": "label flip: lambda_y 1 relabelled 0",
+   "rejected": true
+  },
+  {
+   "name": "split change: one row from the train split",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.0,
+  "shifts": [
+   1,
+   1,
+   1
+  ],
+  "raw_target_ranks": [
+   1,
+   1,
+   1
+  ],
+  "standardized_target_ranks": [
+   2,
+   2,
+   2
+  ],
+  "verdict": "tie",
+  "tau_raw_lambda1": [
+   0.778,
+   0.822,
+   0.778
+  ],
+  "tau_standardized": [
+   0.378,
+   0.289,
+   0.244
+  ],
+  "mnist_emnist_closest_standardized": "3 of 3",
+  "raw_target_value_lambda1": [
+   758,
+   750,
+   737
+  ],
+  "raw_target_value_lambda0": [
+   354,
+   350,
+   344
+  ],
+  "feature_share_target": [
+   0.467,
+   0.467,
+   0.467
+  ],
+  "feature_share_median_other9": [
+   0.497,
+   0.498,
+   0.499
+  ],
+  "rows_raw": 60,
+  "rows_standardized": 30
+ }
+}

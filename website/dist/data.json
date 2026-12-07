@@ -1,0 +1,321 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 3 of 3 seeds, per-image standardization moved the Fashion-MNIST and USPS pair from rank 1 to rank 2 of 10 OTDD pairs, a shift of +1 each time.",
+   "display_values": [
+    "3",
+    "1",
+    "2",
+    "10",
+    "+1"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The pre-registered target was a mean shift of at least 3 with every seed at least 2; the mean shift was 1.0, a tie under the rule.",
+   "display_values": [
+    "3",
+    "2",
+    "1.0",
+    "1"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On raw pixels Fashion-MNIST and USPS was the closest pair on 3 of 3 seeds, with OTDD 758, 750 and 737; Figure 4 of the paper puts MNIST and EMNIST closest.",
+   "display_values": [
+    "3",
+    "758",
+    "750",
+    "737",
+    "4"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Kendall tau between the raw matrix and the 10 Figure 4 values was 0.778, 0.822 and 0.778; under standardization it fell to 0.378, 0.289 and 0.244.",
+   "display_values": [
+    "10",
+    "4",
+    "0.778",
+    "0.822",
+    "0.378",
+    "0.289",
+    "0.244"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Under standardization MNIST and EMNIST was the closest pair on 3 of 3 seeds.",
+   "display_values": [
+    "3"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The feature term carried 0.467 of the target pair's raw OTDD on each seed, against a median of 0.497 to 0.499 for the other 9 pairs.",
+   "display_values": [
+    "0.467",
+    "0.497",
+    "0.499",
+    "9"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "With the feature term alone, the target pair's OTDD was 354, 350 and 344, the smallest of 10 on 3 of 3 seeds.",
+   "display_values": [
+    "354",
+    "350",
+    "344",
+    "10",
+    "3"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "All 10 development-slice values sat 17 to 32 percent below Figure 4, which does not state its sample size or regularization; we used 1000 images per dataset and entreg 0.1.",
+   "display_values": [
+    "10",
+    "17",
+    "32",
+    "4",
+    "1000",
+    "0.1"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator passed 16 of 16 checks and rejected 10 of 10 planted corruptions.",
+   "display_values": [
+    "16",
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun reproduced 90 of 90 values and 9 of 9 rank orders, with a maximum relative difference of 0.0.",
+   "display_values": [
+    "90",
+    "9",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Under standardization the gap between the two closest pairs was 0.024, 0.009 and 0.005 on the 3 seeds, so rank 1 versus rank 2 is the least stable comparison.",
+   "display_values": [
+    "0.024",
+    "0.009",
+    "0.005",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Exact inner OT, a sample-size sweep and the transfer-learning experiments of Figures 5 to 8 were not run.",
+   "display_values": [
+    "5",
+    "8"
+   ]
+  }
+ ],
+ "datasets": [
+  "MNIST",
+  "EMNIST",
+  "FashionMNIST",
+  "KMNIST",
+  "USPS"
+ ],
+ "pairs": [
+  "MNIST-EMNIST",
+  "MNIST-FashionMNIST",
+  "MNIST-KMNIST",
+  "MNIST-USPS",
+  "EMNIST-FashionMNIST",
+  "EMNIST-KMNIST",
+  "EMNIST-USPS",
+  "FashionMNIST-KMNIST",
+  "FashionMNIST-USPS",
+  "KMNIST-USPS"
+ ],
+ "seeds": [
+  100,
+  101,
+  102
+ ],
+ "target_pair": "FashionMNIST-USPS",
+ "paper_closest_pair": "MNIST-EMNIST",
+ "arms": {
+  "raw": {
+   "100": {
+    "values": {
+     "MNIST-EMNIST": 831.7045288085938,
+     "MNIST-FashionMNIST": 1221.81005859375,
+     "MNIST-KMNIST": 1032.71630859375,
+     "MNIST-USPS": 931.45166015625,
+     "EMNIST-FashionMNIST": 1151.35888671875,
+     "EMNIST-KMNIST": 1047.12890625,
+     "EMNIST-USPS": 957.3982543945312,
+     "FashionMNIST-KMNIST": 1169.8974609375,
+     "FashionMNIST-USPS": 758.3529052734375,
+     "KMNIST-USPS": 908.8734130859375
+    },
+    "ranks": {
+     "MNIST-EMNIST": 2,
+     "MNIST-FashionMNIST": 10,
+     "MNIST-KMNIST": 6,
+     "MNIST-USPS": 4,
+     "EMNIST-FashionMNIST": 8,
+     "EMNIST-KMNIST": 7,
+     "EMNIST-USPS": 5,
+     "FashionMNIST-KMNIST": 9,
+     "FashionMNIST-USPS": 1,
+     "KMNIST-USPS": 3
+    }
+   },
+   "101": {
+    "values": {
+     "MNIST-EMNIST": 818.328857421875,
+     "MNIST-FashionMNIST": 1200.14599609375,
+     "MNIST-KMNIST": 1023.0308837890625,
+     "MNIST-USPS": 908.783203125,
+     "EMNIST-FashionMNIST": 1113.422119140625,
+     "EMNIST-KMNIST": 1057.4881591796875,
+     "EMNIST-USPS": 946.8082275390625,
+     "FashionMNIST-KMNIST": 1194.561767578125,
+     "FashionMNIST-USPS": 749.7938232421875,
+     "KMNIST-USPS": 914.4525146484375
+    },
+    "ranks": {
+     "MNIST-EMNIST": 2,
+     "MNIST-FashionMNIST": 10,
+     "MNIST-KMNIST": 6,
+     "MNIST-USPS": 3,
+     "EMNIST-FashionMNIST": 8,
+     "EMNIST-KMNIST": 7,
+     "EMNIST-USPS": 5,
+     "FashionMNIST-KMNIST": 9,
+     "FashionMNIST-USPS": 1,
+     "KMNIST-USPS": 4
+    }
+   },
+   "102": {
+    "values": {
+     "MNIST-EMNIST": 833.9073486328125,
+     "MNIST-FashionMNIST": 1234.138427734375,
+     "MNIST-KMNIST": 1002.2886962890625,
+     "MNIST-USPS": 931.4014892578125,
+     "EMNIST-FashionMNIST": 1138.335693359375,
+     "EMNIST-KMNIST": 1036.27392578125,
+     "EMNIST-USPS": 949.5458374023438,
+     "FashionMNIST-KMNIST": 1165.204345703125,
+     "FashionMNIST-USPS": 736.7769775390625,
+     "KMNIST-USPS": 916.6708984375
+    },
+    "ranks": {
+     "MNIST-EMNIST": 2,
+     "MNIST-FashionMNIST": 10,
+     "MNIST-KMNIST": 6,
+     "MNIST-USPS": 4,
+     "EMNIST-FashionMNIST": 8,
+     "EMNIST-KMNIST": 7,
+     "EMNIST-USPS": 5,
+     "FashionMNIST-KMNIST": 9,
+     "FashionMNIST-USPS": 1,
+     "KMNIST-USPS": 3
+    }
+   }
+  },
+  "standardized": {
+   "100": {
+    "values": {
+     "MNIST-EMNIST": 0.6482546925544739,
+     "MNIST-FashionMNIST": 0.7352125644683838,
+     "MNIST-KMNIST": 0.7339292168617249,
+     "MNIST-USPS": 0.78400057554245,
+     "EMNIST-FashionMNIST": 0.7211402654647827,
+     "EMNIST-KMNIST": 0.7312748432159424,
+     "EMNIST-USPS": 0.8220630884170532,
+     "FashionMNIST-KMNIST": 0.7447195649147034,
+     "FashionMNIST-USPS": 0.6722812652587891,
+     "KMNIST-USPS": 0.7086206078529358
+    },
+    "ranks": {
+     "MNIST-EMNIST": 1,
+     "MNIST-FashionMNIST": 7,
+     "MNIST-KMNIST": 6,
+     "MNIST-USPS": 9,
+     "EMNIST-FashionMNIST": 4,
+     "EMNIST-KMNIST": 5,
+     "EMNIST-USPS": 10,
+     "FashionMNIST-KMNIST": 8,
+     "FashionMNIST-USPS": 2,
+     "KMNIST-USPS": 3
+    }
+   },
+   "101": {
+    "values": {
+     "MNIST-EMNIST": 0.6352802515029907,
+     "MNIST-FashionMNIST": 0.735210120677948,
+     "MNIST-KMNIST": 0.7250789403915405,
+     "MNIST-USPS": 0.7520936727523804,
+     "EMNIST-FashionMNIST": 0.7100012302398682,
+     "EMNIST-KMNIST": 0.738082230091095,
+     "EMNIST-USPS": 0.8086073994636536,
+     "FashionMNIST-KMNIST": 0.7467600107192993,
+     "FashionMNIST-USPS": 0.6445620059967041,
+     "KMNIST-USPS": 0.7097894549369812
+    },
+    "ranks": {
+     "MNIST-EMNIST": 1,
+     "MNIST-FashionMNIST": 6,
+     "MNIST-KMNIST": 5,
+     "MNIST-USPS": 9,
+     "EMNIST-FashionMNIST": 4,
+     "EMNIST-KMNIST": 7,
+     "EMNIST-USPS": 10,
+     "FashionMNIST-KMNIST": 8,
+     "FashionMNIST-USPS": 2,
+     "KMNIST-USPS": 3
+    }
+   },
+   "102": {
+    "values": {
+     "MNIST-EMNIST": 0.6468299031257629,
+     "MNIST-FashionMNIST": 0.7324612140655518,
+     "MNIST-KMNIST": 0.7251741886138916,
+     "MNIST-USPS": 0.7738322019577026,
+     "EMNIST-FashionMNIST": 0.7097989320755005,
+     "EMNIST-KMNIST": 0.7378004789352417,
+     "EMNIST-USPS": 0.8098545074462891,
+     "FashionMNIST-KMNIST": 0.7458969354629517,
+     "FashionMNIST-USPS": 0.6516245603561401,
+     "KMNIST-USPS": 0.7106069922447205
+    },
+    "ranks": {
+     "MNIST-EMNIST": 1,
+     "MNIST-FashionMNIST": 6,
+     "MNIST-KMNIST": 5,
+     "MNIST-USPS": 9,
+     "EMNIST-FashionMNIST": 3,
+     "EMNIST-KMNIST": 7,
+     "EMNIST-USPS": 10,
+     "FashionMNIST-KMNIST": 8,
+     "FashionMNIST-USPS": 2,
+     "KMNIST-USPS": 4
+    }
+   }
+  }
+ },
+ "sources": {
+  "raw": "results/eval-raw/progress.jsonl",
+  "standardized": "results/eval-standardized/progress.jsonl"
+ },
+ "data_sha256": "0ccde6661e4b4b96cdc2e1891b05af5051b98acbcdce9a09f1392447e114d149"
+}

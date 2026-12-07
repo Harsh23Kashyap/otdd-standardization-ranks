@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does pixel intensity explain dataset distance? An OTDD study</title>
+  <meta name="description" content="An independent study of Geometric Dataset Distances via Optimal Transport: per-image standardization and the rank of the Fashion-MNIST and USPS pair.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-name">Dataset distance atlas</p>
+    <p class="masthead-sub">An independent study of OTDD (Alvarez-Melis and Fusi, NeurIPS 2020)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="sheet error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing or unreadable, so no table or chart is shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-text">
+          <h1 id="q">Does pixel intensity explain why two image datasets look close?</h1>
+          <p class="lede">The paper defines OTDD, a distance between labeled datasets that needs no trained model. Its Figure 4 compares 5 handwriting and clothing datasets and puts MNIST and EMNIST closest of the 10 pairs.</p>
+          <p>We asked whether per-image standardization (zero mean, unit length) moves the Fashion-MNIST and USPS pair in that ranking.</p>
+          <p class="finding"><span class="finding-label">Finding, test splits, 1000 images per dataset</span>On 3 of 3 seeds, per-image standardization moved the Fashion-MNIST and USPS pair from rank 1 to rank 2 of 10 OTDD pairs, a shift of +1 each time. The pre-registered target was a mean shift of at least 3, so the verdict is a tie.</p>
+          <p class="control"><span class="finding-label">Control, raw pixels on the same seeds</span>Kendall tau between our raw matrix and the 10 Figure 4 values was 0.778, 0.822 and 0.778.</p>
+          <p><a class="action" href="#bench">Open the pair bench</a></p>
+        </div>
+        <figure class="sheet hero-figure">
+          <figcaption id="hero-cap">Saved example: standardized pixels, seed <span id="hero-seed"></span>. Each cell is the pair's rank, 1 is closest.</figcaption>
+          <div id="hero-triangle" class="scroll-region" role="region" aria-labelledby="hero-cap" tabindex="0"></div>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section class="sheet half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper, in its own setting (Figure 4)</h2>
+          <p><strong>What it set out to do.</strong> Measure how far apart two labeled datasets are, even when their label sets differ, without training a model on either one.</p>
+          <p><strong>Method in plain terms.</strong> Each label is replaced by the cloud of images that carry it. The cost of matching one image to another is their pixel distance plus the optimal transport distance between their two label clouds. OTDD is the cheapest way to move one whole dataset onto the other under that cost. The fast version summarizes each label cloud as a Gaussian, so label distances have a closed form.</p>
+          <p><strong>What it showed.</strong> In Figure 4, MNIST and EMNIST is the closest pair of 10. Figure 4 does not state its sample size or regularization. The paper's later figures relate OTDD to how well a model transfers between datasets; we did not run those.</p>
+        </section>
+        <section class="sheet half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our runs: code defaults, 1000 test images per dataset, entreg 0.1</h2>
+          <h3>Reproduction, raw pixels</h3>
+          <p>On raw pixels Fashion-MNIST and USPS was the closest pair on 3 of 3 seeds, with OTDD 758, 750 and 737; Figure 4 of the paper puts MNIST and EMNIST closest. All 10 development-slice values sat 17 to 32 percent below Figure 4, which does not state its sample size or regularization; we used 1000 images per dataset and entreg 0.1. We read the swap of the two closest pairs as a difference in setup.</p>
+          <h3>Extension, per-image standardization</h3>
+          <p>Under standardization MNIST and EMNIST was the closest pair on 3 of 3 seeds, and Fashion-MNIST and USPS moved to rank 2. Kendall tau against Figure 4 fell to 0.378, 0.289 and 0.244. Under standardization the gap between the two closest pairs was 0.024, 0.009 and 0.005 on the 3 seeds, so rank 1 versus rank 2 is the least stable comparison.</p>
+          <h3>Mechanism check, raw pixels, feature term only</h3>
+          <p>With the feature term alone, the target pair's OTDD was 354, 350 and 344, the smallest of 10 on 3 of 3 seeds. The feature term carried 0.467 of the target pair's raw OTDD on each seed, against a median of 0.497 to 0.499 for the other 9 pairs.</p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Pair bench: test splits, 1000 images per dataset, raw and standardized</h2>
+        <p class="bench-note">Pick a pair, a seed and a pair to compare. Ranks run from 1 (closest) to 10 (farthest) within one seed and one setting.</p>
+        <div class="bench-grid">
+          <div class="sheet controls">
+            <h3 id="pairs-h">Pair</h3>
+            <ul id="pair-list" class="pair-buttons" aria-labelledby="pairs-h"></ul>
+            <fieldset class="seeds">
+              <legend>Seed</legend>
+              <div id="seed-radios" class="seed-radios"></div>
+            </fieldset>
+            <label class="compare-label" for="compare">Compare with</label>
+            <select id="compare"></select>
+            <div class="playback">
+              <button id="play" type="button">Step through seeds</button>
+              <button id="pause" type="button">Pause</button>
+              <p id="playstate" aria-live="polite">paused</p>
+              <p id="motion-note" class="muted" hidden>Reduced motion is on, so the seeds are listed side by side in the evidence sheet instead of played.</p>
+            </div>
+          </div>
+          <div class="bench-main">
+            <figure class="sheet chart-sheet">
+              <figcaption id="chart-cap"></figcaption>
+              <div id="chart" class="scroll-region" role="region" aria-labelledby="chart-cap" tabindex="0"></div>
+            </figure>
+            <div class="sheet evidence">
+              <h3 id="evidence-h">Evidence sheet</h3>
+              <p id="result" class="result" aria-live="polite"></p>
+              <div id="evidence-table" class="scroll-region" role="region" aria-labelledby="evidence-h" tabindex="0"></div>
+              <p id="evidence-claims" class="muted"></p>
+              <button id="export" type="button" class="primary">Export pair record</button>
+              <p class="muted">The record lists both pairs' ranks and OTDD values on every seed, with the data hash and claim ids. <code>website/tools/check_export.py</code> accepts it only if every value matches the shipped data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-label="Methods, limits and sources">
+        <details>
+          <summary>Methods: how the runs were made</summary>
+          <p>Code microsoft/otdd at commit 72f1b22 (MIT), Gaussian inner approximation, debiased Sinkhorn outer problem, entreg 0.1, 1000 images per dataset drawn per seed (seeds 100, 101 and 102) from each test split. EMNIST is the letters split; USPS is resized to MNIST size. The standardized arm subtracts each image's mean and divides by its length before OTDD. The question, the endpoint and the support target were written down and sealed before the evaluation ran.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>3 seeds, one sample size (1000), one entreg (0.1), the Gaussian inner approximation.</li>
+            <li>The 10 pairs within a seed share data, so the rule is descriptive and no pair-level test was run.</li>
+            <li>Absolute OTDD values are not comparable with Figure 4; only ranks within our own runs are.</li>
+            <li>Exact inner OT, a sample-size sweep and the transfer-learning experiments of Figures 5 to 8 were not run.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Checks on the numbers</summary>
+          <ul>
+            <li>An independent validator passed 16 of 16 checks and rejected 10 of 10 planted corruptions.</li>
+            <li>A clean rerun reproduced 90 of 90 values and 9 of 9 rank orders, with a maximum relative difference of 0.0.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Geometric Dataset Distances via Optimal Transport, David Alvarez-Melis and Nicolo Fusi, <a href="https://arxiv.org/abs/2002.02923">arXiv 2002.02923</a>.</li>
+            <li>Code: <a href="https://github.com/microsoft/otdd">microsoft/otdd</a>, MIT license.</li>
+            <li>Datasets: Fashion-MNIST (MIT), KMNIST (CC BY-SA 4.0), MNIST, EMNIST and USPS through torchvision loaders; their licenses are not confirmed, so no images are shown or shipped.</li>
+            <li>Review checklist: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Geometric Dataset Distances via Optimal Transport; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

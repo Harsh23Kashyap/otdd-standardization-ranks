@@ -1,0 +1,184 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 3 of 3 seeds, per-image standardization moved the Fashion-MNIST and USPS pair from rank 1 to rank 2 of 10 OTDD pairs, a shift of +1 each time.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-summary.json#/endpoint/shifts",
+    "results/eval-validation.json#/recomputed/standardized_target_ranks"
+   ],
+   "display_values": [
+    "3",
+    "1",
+    "2",
+    "10",
+    "+1"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The pre-registered target was a mean shift of at least 3 with every seed at least 2; the mean shift was 1.0, a tie under the rule.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/eval-summary.json#/endpoint/mean_shift",
+    "results/eval-validation.json#/recomputed/verdict",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "3",
+    "2",
+    "1.0",
+    "1"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On raw pixels Fashion-MNIST and USPS was the closest pair on 3 of 3 seeds, with OTDD 758, 750 and 737; Figure 4 of the paper puts MNIST and EMNIST closest.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-validation.json#/recomputed/raw_target_value_lambda1",
+    "results/eval-validation.json#/recomputed/raw_target_ranks",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "3",
+    "758",
+    "750",
+    "737",
+    "4"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Kendall tau between the raw matrix and the 10 Figure 4 values was 0.778, 0.822 and 0.778; under standardization it fell to 0.378, 0.289 and 0.244.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-validation.json#/recomputed/tau_raw_lambda1",
+    "results/eval-validation.json#/recomputed/tau_standardized"
+   ],
+   "display_values": [
+    "10",
+    "4",
+    "0.778",
+    "0.822",
+    "0.378",
+    "0.289",
+    "0.244"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Under standardization MNIST and EMNIST was the closest pair on 3 of 3 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-validation.json#/recomputed/mnist_emnist_closest_standardized"
+   ],
+   "display_values": [
+    "3"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The feature term carried 0.467 of the target pair's raw OTDD on each seed, against a median of 0.497 to 0.499 for the other 9 pairs.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/eval-validation.json#/recomputed/feature_share_target",
+    "results/eval-validation.json#/recomputed/feature_share_median_other9"
+   ],
+   "display_values": [
+    "0.467",
+    "0.497",
+    "0.499",
+    "9"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "With the feature term alone, the target pair's OTDD was 354, 350 and 344, the smallest of 10 on 3 of 3 seeds.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-validation.json#/recomputed/raw_target_value_lambda0",
+    "results/eval-summary.json#/rows/0/target_rank"
+   ],
+   "display_values": [
+    "354",
+    "350",
+    "344",
+    "10",
+    "3"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "All 10 development-slice values sat 17 to 32 percent below Figure 4, which does not state its sample size or regularization; we used 1000 images per dataset and entreg 0.1.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/dev-summary.json"
+   ],
+   "display_values": [
+    "10",
+    "17",
+    "32",
+    "4",
+    "1000",
+    "0.1"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator passed 16 of 16 checks and rejected 10 of 10 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/eval-validation.json#/checks",
+    "results/eval-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "16",
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun reproduced 90 of 90 values and 9 of 9 rank orders, with a maximum relative difference of 0.0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/counts"
+   ],
+   "display_values": [
+    "90",
+    "9",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Under standardization the gap between the two closest pairs was 0.024, 0.009 and 0.005 on the 3 seeds, so rank 1 versus rank 2 is the least stable comparison.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/eval-standardized/progress.jsonl"
+   ],
+   "display_values": [
+    "0.024",
+    "0.009",
+    "0.005",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Exact inner OT, a sample-size sweep and the transfer-learning experiments of Figures 5 to 8 were not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "5",
+    "8"
+   ]
+  }
+ ]
+}

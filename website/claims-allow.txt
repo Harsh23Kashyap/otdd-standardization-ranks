@@ -1,0 +1,10 @@
+# structural numbers: seeds, rank positions, counts of datasets, venue year, arXiv id, license version
+100
+101
+102
+5
+6
+7
+2020
+2002.02923
+4.0

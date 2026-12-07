@@ -1,0 +1,42 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/run_extension.py",
+ "steps": [
+  "environment/.venv/bin/python src/run_pairs.py --split test --n 1000 --seeds 100 101 102 --lambda-y 1 0 --out eval-raw",
+  "environment/.venv/bin/python src/run_pairs.py --split test --n 1000 --seeds 100 101 102 --lambda-y 1 --standardize --out eval-standardized",
+  "environment/.venv/bin/python src/analyze.py results/eval-raw/progress.jsonl results/eval-standardized/progress.jsonl --out results/eval-summary.json"
+ ],
+ "amendment": "AMENDMENT-1.md (interpreter path only)",
+ "started": "2026-12-02T03:06:03+0530",
+ "finished": "2026-12-02T03:21:22+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval-raw/progress.jsonl",
+  "results/eval-raw/done.json",
+  "results/eval-standardized/progress.jsonl",
+  "results/eval-standardized/done.json",
+  "results/eval-summary.json",
+  "results/extension-progress.jsonl",
+  "results/extension-run.log",
+  "results/receipts/eval-raw.json.gz",
+  "results/receipts/eval-standardized.json.gz",
+  "results/receipts/eval-analyze.json.gz"
+ ],
+ "receipts": 3,
+ "primary_endpoint": {
+  "seeds": [
+   100,
+   101,
+   102
+  ],
+  "shifts": [
+   1,
+   1,
+   1
+  ],
+  "mean_shift": 1.0,
+  "verdict": "tie",
+  "target": "mean shift >= 3 with every seed >= 2",
+  "target_met": false
+ }
+}

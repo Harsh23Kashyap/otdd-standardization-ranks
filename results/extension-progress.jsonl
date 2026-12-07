@@ -1,0 +1,6 @@
+{"step": "eval-raw", "event": "start", "time": "2026-12-02T03:06:03+0530", "cmd": ["./environment/.venv/bin/python", "src/run_pairs.py", "--split", "test", "--n", "1000", "--seeds", "100", "101", "102", "--lambda-y", "1", "0", "--out", "eval-raw"]}
+{"step": "eval-raw", "event": "end", "time": "2026-12-02T03:13:48+0530", "returncode": 0, "timed_out": false, "seconds": 465.08}
+{"step": "eval-standardized", "event": "start", "time": "2026-12-02T03:13:48+0530", "cmd": ["./environment/.venv/bin/python", "src/run_pairs.py", "--split", "test", "--n", "1000", "--seeds", "100", "101", "102", "--lambda-y", "1", "--standardize", "--out", "eval-standardized"]}
+{"step": "eval-standardized", "event": "end", "time": "2026-12-02T03:21:22+0530", "returncode": 0, "timed_out": false, "seconds": 453.596}
+{"step": "eval-analyze", "event": "start", "time": "2026-12-02T03:21:22+0530", "cmd": ["./environment/.venv/bin/python", "src/analyze.py", "results/eval-raw/progress.jsonl", "results/eval-standardized/progress.jsonl", "--out", "results/eval-summary.json"]}
+{"step": "eval-analyze", "event": "end", "time": "2026-12-02T03:21:22+0530", "returncode": 0, "timed_out": false, "seconds": 0.095}

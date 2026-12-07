@@ -1,0 +1,18 @@
+{
+ "args": {
+  "split": "train",
+  "n": 1000,
+  "seeds": [
+   0,
+   1
+  ],
+  "lambda_y": [
+   1.0
+  ],
+  "entreg": 0.1,
+  "standardize": true,
+  "out": "dev-standardized"
+ },
+ "torch": "2.12.1",
+ "otdd_commit": "72f1b22d6c688e15db416194c9fe42262d927303"
+}

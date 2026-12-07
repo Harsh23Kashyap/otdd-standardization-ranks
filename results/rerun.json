@@ -1,0 +1,28 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock, no new build); python -B, PYTHONDONTWRITEBYTECODE=1, XDG_CACHE_HOME and TORCH_HOME set to an empty temporary directory; both arms run concurrently, 4 threads each",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- python3 -B projects/study-129/scripts/rerun_clean.py",
+  "environment/.venv/bin/python -B src/run_pairs.py --split test --n 1000 --seeds 100 101 102 --lambda-y 1 0 --out rerun-raw",
+  "environment/.venv/bin/python -B src/run_pairs.py --split test --n 1000 --seeds 100 101 102 --lambda-y 1 --standardize --out rerun-standardized",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "compared": [
+  "results/eval-raw/progress.jsonl vs results/rerun-raw/progress.jsonl: split, n, seed, lambda_y, entreg, standardize, a, b, otdd, rank of each pair",
+  "results/eval-standardized/progress.jsonl vs results/rerun-standardized/progress.jsonl: same fields"
+ ],
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "rank": "exact, all 10 pairs per arm, seed and lambda_y",
+  "otdd": "relative 0.01 (PROTOCOL.md Rerun tolerance)"
+ },
+ "counts": {
+  "groups_compared": 9,
+  "values_compared": 90,
+  "max_relative_difference": 0.0
+ },
+ "matched": true,
+ "differences": []
+}

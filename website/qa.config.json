@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-129-bench"],
+  "steps": [
+    {"name": "choose MNIST and EMNIST", "actions": [{"click": "[data-pair=MNIST-EMNIST]"}], "expect": [{"text": ["#result", "MNIST and EMNIST, seed 100: rank 2 on raw pixels, rank 1 standardized"]}]},
+    {"name": "switch to seed 102", "actions": [{"click": "label[for=seed-102]"}], "expect": [{"text": ["#result", "seed 102"]}, {"text": ["#chart-cap", "seed 102"]}]},
+    {"name": "choose the target pair", "actions": [{"click": "[data-pair=FashionMNIST-USPS]"}], "expect": [{"text": ["#result", "Fashion-MNIST and USPS, seed 102: rank 1 on raw pixels, rank 2 standardized \\(shift \\+1\\)"]}]},
+    {"name": "compare with KMNIST and USPS", "actions": [{"select": ["#compare", "KMNIST-USPS"]}], "expect": [{"text": ["#chart-cap", "Dark: KMNIST and USPS"]}, {"count": ["#evidence-table tbody tr", 4]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#motion-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 10
+}
