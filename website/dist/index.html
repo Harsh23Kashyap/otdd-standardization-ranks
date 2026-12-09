@@ -41,8 +41,8 @@
       <div class="halves">
         <section class="sheet half" aria-labelledby="paper-h">
           <h2 id="paper-h">The paper, in its own setting (Figure 4)</h2>
-          <p><strong>What it set out to do.</strong> Measure how far apart two labeled datasets are, even when their label sets differ, without training a model on either one.</p>
-          <p><strong>Method in plain terms.</strong> Each label is replaced by the cloud of images that carry it. The cost of matching one image to another is their pixel distance plus the optimal transport distance between their two label clouds. OTDD is the cheapest way to move one whole dataset onto the other under that cost. The fast version summarizes each label cloud as a Gaussian, so label distances have a closed form.</p>
+          <p><strong>Research question.</strong> Measure how far apart two labeled datasets are, even when their label sets differ, without training a model on either one.</p>
+          <p><strong>Method.</strong> Each label is replaced by the cloud of images that carry it. The cost of matching one image to another is their pixel distance plus the optimal transport distance between their two label clouds. OTDD is the cheapest way to move one whole dataset onto the other under that cost. The fast version summarizes each label cloud as a Gaussian, so label distances have a closed form.</p>
           <p><strong>What it showed.</strong> In Figure 4, MNIST and EMNIST is the closest pair of 10. Figure 4 does not state its sample size or regularization. The paper's later figures relate OTDD to how well a model transfers between datasets; we did not run those.</p>
         </section>
         <section class="sheet half" aria-labelledby="ours-h">
